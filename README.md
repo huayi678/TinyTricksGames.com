@@ -2,6 +2,8 @@
 
 The English studio site for Tiny Tricks and its in-development mobile puzzle game, Word Parade.
 
+[Visit the website](https://huayi678.github.io/TinyTricksGames.com/)
+
 ## Preview
 
 Open `index.html` in a recent browser. The page works directly from the project folder. No build step, package installation, or API keys are needed. To test through a web server, serve this directory as its document root.
@@ -20,7 +22,7 @@ Open `index.html` in a recent browser. The page works directly from the project 
 1. Confirm that the public contact address in both email links can receive mail from outside the domain.
 2. Check the game name, development status, level count, and screenshots against the current build.
 3. Review the website privacy notice if the hosting setup adds analytics, cookies, or other services.
-4. Serve the static files over HTTPS. The canonical URL and social preview use `https://tinytricksgames.com/`. Update those values if the production domain changes.
+4. GitHub Pages serves the root of `main` over HTTPS. When connecting a custom domain, update the canonical URL, social preview URLs, and the website link above.
 
 ## Quick checks
 
