@@ -2,7 +2,7 @@
 
 The English studio site for Tiny Tricks and its in-development mobile puzzle game, Word Parade.
 
-[Visit the website](https://huayi678.github.io/TinyTricksGames.com/)
+[Visit the website](https://tinytricksgames.com/)
 
 ## Preview
 
@@ -22,7 +22,7 @@ Open `index.html` in a recent browser. The page works directly from the project 
 1. Confirm that the public contact address in both email links can receive mail from outside the domain.
 2. Check the game name, development status, level count, and screenshots against the current build.
 3. Review the website privacy notice if the hosting setup adds analytics, cookies, or other services.
-4. GitHub Pages serves the root of `main` over HTTPS. When connecting a custom domain, update the canonical URL, social preview URLs, and the website link above.
+4. GitHub Pages serves the root of `main`. Keep `CNAME`, the canonical URL, and the social preview URLs in sync. The primary domain is `tinytricksgames.com`, with `www` pointing to `huayi678.github.io`. Check the HTTPS certificate and the redirect from `www` after DNS changes.
 
 ## Quick checks
 
