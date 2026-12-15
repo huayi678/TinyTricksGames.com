@@ -1,0 +1,247 @@
+/* The same fairground, with a shorter masthead for reading. */
+.document-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(54px, 4.7vw, 88px) 16px clamp(68px, 6vw, 110px);
+  background: linear-gradient(175deg, #8ad1ff 0%, #c5eeff 73%, #ffefd2);
+}
+.document-header::after {
+  content: "";
+  position: absolute;
+  inset: auto -1px -1px;
+  height: clamp(32px, 4.2vw, 74px);
+  background: url("../assets/art/wave.svg") center/100% 100% no-repeat;
+  z-index: -1;
+}
+.document-header h1 {
+  font-size: clamp(48px, 5vw, 84px);
+  font-weight: 680;
+  letter-spacing: -.03em;
+  -webkit-text-stroke: .115em var(--cream);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 .06em #28508736);
+}
+.document-header p {
+  margin-top: 1.05em;
+  font-weight: 770;
+  font-size: clamp(15px, 1.18vw, 19px);
+}
+.document-header .flags { width: min(23vw, 460px); z-index: -1 }
+.balloon {
+  position: absolute;
+  z-index: -1;
+  top: 38%;
+  right: 12%;
+  width: min(5.5vw, 110px);
+  transform: rotate(12deg);
+}
+.document-header::before {
+  content: "";
+  position: absolute;
+  inset: auto auto 4% -38px;
+  width: clamp(178px, 20vw, 450px);
+  aspect-ratio: 3;
+  background:
+    radial-gradient(circle at 18% 70%, #fff8e4 0 20%, transparent 20.5%),
+    radial-gradient(circle at 45% 99%, #fff8e4 0 31%, transparent 31.5%),
+    radial-gradient(circle at 73% 100%, #fff8e4 0 18%, transparent 18.5%),
+    radial-gradient(circle at 88% 110%, #fff8e4 0 10%, transparent 10.5%);
+  z-index: -1;
+}
+.reading-room {
+  width: min(88%, 1110px);
+  margin: clamp(32px, 3.8vw, 74px) auto 90px;
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: clamp(50px, 6.4vw, 104px);
+  align-items: start;
+}
+.contents {
+  position: sticky;
+  top: 32px;
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.contents summary {
+  font: 610 23px/1.35 var(--heading);
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 14px;
+  border-bottom: 2px dashed #ded4be;
+}
+.contents summary::-webkit-details-marker { display: none }
+.contents :focus-visible { outline-offset: -3px }
+.contents summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid var(--navy);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  margin: 0 5px 4px 0;
+}
+.contents details[open] summary::after { transform: rotate(225deg); margin: 5px 5px 0 0 }
+.contents ol { margin: 12px 0 0; padding: 0; list-style: none }
+.contents a {
+  display: flex;
+  align-items: baseline;
+  padding: 10px 14px;
+  border-radius: 12px;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 760;
+}
+.contents a span { min-width: 20px; font-size: 14px; color: #566589; font-variant-numeric: tabular-nums }
+.contents a:hover { background: #faefd9 }
+.contents a[aria-current] { background: #ffe294; font-weight: 870 }
+.contents a[aria-current] span { color: inherit }
+
+.document {
+  color: #354363;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.66;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.document .lead {
+  color: var(--navy);
+  font-size: 1.18em;
+  font-weight: 720;
+  line-height: 1.53;
+  text-wrap: pretty;
+  margin-bottom: 1.95em;
+}
+.document section { scroll-margin-top: 36px }
+.document section + section {
+  margin-top: 2.2em;
+  padding-top: 2.2em;
+  border-top: 2px dashed #e6dece;
+}
+.document :is(h2,h3,strong) { color: var(--navy) }
+.document strong { font-weight: 850 }
+.document h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .56em;
+  line-height: 1.14;
+  font-size: clamp(27px, 2.3vw, 37px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  margin-bottom: .65em;
+}
+.document h2 span {
+  position: relative;
+  flex: none;
+  min-width: 2.32em;
+  border-radius: 5px;
+  text-align: center;
+  background: #ffcb45;
+  font: 630 .60em/1.6 var(--heading);
+  letter-spacing: .03em;
+  transform: rotate(-5deg) translateY(-.1em);
+}
+.document h2 span::before, .document h2 span::after {
+  content: "";
+  position: absolute;
+  width: .44em;
+  height: .44em;
+  background: var(--cream);
+  border-radius: 50%;
+  top: calc(50% - .22em);
+}
+.document h2 span::before { left: -.22em }
+.document h2 span::after { right: -.22em }
+.document h3 { font-size: 1.32em; margin: 1.3em 0 .65em; font-weight: 580; letter-spacing: 0 }
+.document p + p, .document ul + p { margin-top: .9em }
+.document ul { margin: .85em 0 0; list-style: none; padding: 0 }
+.document li { position: relative; padding-left: 1.4em }
+.document li + li { margin-top: .68em }
+.document li::before {
+  content: "";
+  width: .44em;
+  height: .44em;
+  border-radius: 50%;
+  background: var(--coral);
+  position: absolute;
+  left: .1em;
+  top: .61em;
+}
+.document a:not(.letter) { color: #194f99; font-weight: 800; text-decoration: underline; text-underline-offset: .17em }
+.document a:hover { text-decoration-thickness: 2px }
+.document .letter {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  max-width: 100%;
+  margin-top: 18px;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 16px;
+  padding: .8em 1.05em;
+  font-size: clamp(15px, 1.45vw, 20px);
+  font-weight: 800;
+}
+.letter .icon { color: var(--gold) }
+.letter:hover { background: #23417c }
+.document a.next-document {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  justify-content: flex-end;
+  margin-top: 3em;
+  padding-top: 1.4em;
+  border-top: 2px solid #e8dfce;
+  color: var(--navy);
+  text-decoration: none;
+}
+.document a.next-document:hover { text-decoration: underline }
+.legal footer { background: #ffedbe }
+
+@media (max-width: 1020px) {
+  .reading-room { width: 91%; grid-template-columns: 235px minmax(0, 1fr); gap: 4.1vw }
+  .contents a { font-size: 15px; padding-inline: 9px; gap: 8px }
+}
+@media (max-width: 840px) {
+  .reading-room { display: block; width: min(89%, 650px); margin-block: 24px 58px }
+  .contents { position: static; max-height: none; margin-bottom: 30px }
+  .contents summary { padding: .67em .86em; border: 0; border-radius: 12px; background: #ffe294; font-size: 20px }
+  .contents ol { display: grid; grid-template-columns: repeat(2, 1fr) }
+  .document-header::before { left: -60px; bottom: 5% }
+  .balloon { right: 7%; top: 42% }
+  .document .lead { font-size: 1.08em }
+  .document section { scroll-margin-top: 18px }
+  .document section + section { margin-top: 1.7em; padding-top: 1.7em }
+}
+@media (max-width: 610px) {
+  .document-header { padding: 64px 10px 54px }
+  .document-header h1 { font-size: 10vw }
+  .document-header p { font-size: 14px }
+  .document-header .flags { width: 36% }
+  .document-header::before { width: 30vw; bottom: 9% }
+  .balloon { width: 8vw; right: 6%; top: 61% }
+  .document h2 { font-size: 25px; text-wrap: pretty }
+  .document h2 span { font-size: 15px }
+  .document .letter { padding: .84em .78em; gap: .5em; font-size: clamp(14px, 4vw, 17px) }
+  .document li { padding-left: 1.12em }
+  .contents ol { display: block }
+  .contents a { padding-block: 12px }
+}
+@media print {
+  .masthead, .contents, .legal footer, .document a.next-document, .document-header img,
+  .document-header::before, .document-header::after { display: none }
+  body.legal, .legal .document-header { background: white }
+  .document-header { text-align: left; padding: 0 0 20px }
+  .document-header h1 { -webkit-text-stroke: 0; filter: none; font-size: 26pt }
+  .reading-room { display: block; width: 100%; margin: 0 }
+  .document { color: black; font-size: 11pt }
+  .document h2 { font-size: 16pt; break-after: avoid }
+  .document h2 span { transform: none }
+  .document .letter { color: black; padding: 0; font-size: 12pt }
+}

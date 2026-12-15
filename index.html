@@ -19,8 +19,9 @@
   <link rel="icon" href="assets/brand/symbol.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/brand/touch-icon.png">
   <link rel="preload" as="image" href="assets/art/park.svg">
-  <link rel="stylesheet" href="styles/site.css?v=2">
-  <script defer src="scripts/site.js?v=2"></script>
+  <link rel="stylesheet" href="styles/site.css?v=3">
+  <script defer src="scripts/navigation.js"></script>
+  <script defer src="scripts/site.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -109,7 +110,10 @@
     <div class="wrap footer-content">
       <a class="brand" href="#top" aria-label="Tiny Tricks home"><img src="assets/brand/tiny-tricks.svg" alt="Tiny Tricks" width="156" height="44"></a>
       <span>© 2026 Tiny Tricks</span>
-      <button type="button" data-open="privacy">Website privacy</button>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="privacy-policy/">Privacy Policy</a>
+        <a href="terms-of-service/">Terms of Service</a>
+      </nav>
       <a href="#top" class="top-link">Back to top <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
     </div>
   </footer>
@@ -120,16 +124,6 @@
       <video preload="none" playsinline controls width="1080" height="1920" aria-label="Shapes fly out of a magician’s hat to form the Tiny Tricks logo. A short jingle plays.">
         <source src="assets/brand/intro.mp4" type="video/mp4">
       </video>
-    </div>
-  </dialog>
-  <dialog id="privacy" aria-labelledby="privacy-title">
-    <div class="policy">
-      <button type="button" class="round dismiss" aria-label="Close privacy information" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-      <h2 id="privacy-title">Website privacy</h2>
-      <p>You can browse this site without an account. The site uses no analytics tags, advertising scripts, or tracking cookies. Its images, video, and fonts load directly from the site.</p>
-      <p>Like most websites, our hosting service may process technical information such as your IP address to deliver pages and keep the site running.</p>
-      <p>If you email us, we use your address and what you send to respond to you. This notice covers the website only.</p>
-      <a href="mailto:huayi@tinytricksgames.com">huayi@tinytricksgames.com</a>
     </div>
   </dialog>
 </body>
