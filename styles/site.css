@@ -20,7 +20,6 @@
   --cream: #fffaf1;
   --heading: Fredoka, "Arial Rounded MT Bold", sans-serif;
   --paper: url("../assets/word-parade/card-edge.webp");
-  --reverse: url("../assets/word-parade/star-back.webp");
 }
 
 * { box-sizing: border-box }
@@ -82,8 +81,8 @@ img { display: block; max-width: 100%; height: auto }
 .brand { justify-self: start }
 .brand img { width: clamp(190px, 15vw, 235px) }
 .navigation { display: flex; gap: clamp(32px, 3.4vw, 60px); align-items: center }
-.navigation a { position: relative; font-weight: 850; padding: .5em 0 }
-.navigation a::after {
+.navigation :is(a, button) { position: relative; font-weight: 850; padding: .5em 0 }
+.navigation :is(a, button)::after {
   content: "";
   position: absolute;
   bottom: .28em;
@@ -95,7 +94,9 @@ img { display: block; max-width: 100%; height: auto }
   transform: scaleX(0) rotate(-3deg);
   transition: transform .18s;
 }
-.navigation a:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1) rotate(-3deg) }
+.navigation :is(a, button):is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1) rotate(-3deg) }
+.nav-intro { display: inline-flex; gap: .34em; align-items: center }
+.nav-intro .icon { width: .8em; height: .8em; color: var(--coral) }
 .menu { display: none }
 .button {
   display: inline-flex;
@@ -223,8 +224,8 @@ h1 span + span { color: var(--coral) }
 .primary:hover { background-color: #ffce25; box-shadow: 0 .3em 0 currentColor }
 .primary:active { box-shadow: 0 .09em 0 currentColor; transform: translateY(.11em) }
 
-/* Word Parade */
-.games { padding-block: clamp(36px, 3.3vw, 76px) clamp(85px, 8.6vw, 155px) }
+/* Studio */
+.studio { padding-block: clamp(36px, 3.3vw, 76px) clamp(85px, 8.6vw, 155px) }
 .section-title {
   display: flex;
   justify-content: center;
@@ -243,105 +244,34 @@ h1 span + span { color: var(--coral) }
 .rays::before { top: -.24em; transform: rotate(30deg) }
 .rays::after { top: .24em; transform: rotate(-30deg) }
 .rays:last-child { transform: scaleX(-1) }
-.feature, .studio-row {
+.studio-row {
   display: grid;
   grid-template-columns: 1.22fr 1fr;
   align-items: center;
   gap: clamp(48px, 6.8vw, 120px);
 }
-.board {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  aspect-ratio: 1.32;
-  container-type: inline-size;
-  background: radial-gradient(ellipse at center, #8995ed40 5%, #24347770 90%),
-    url("../assets/word-parade/star-table.webp") center / 14% 21%,
-    #5660ba;
-  border: 6px solid #ffc13f;
-  border-radius: 7% / 9.24%;
-  box-shadow: 0 0 0 4px #fff, 0 8px 0 4px #e6d3ac, 0 13px 22px #4e320916;
+.story { max-width: 485px }
+.story h3 { font-size: clamp(32px, 2.85vw, 48px) }
+.story p { margin: .87em 0; text-wrap: pretty; color: #35426b; font-size: clamp(18px, 1.35vw, 22px) }
+.story em {
+  color: var(--navy);
+  font-weight: 850;
+  font-style: normal;
+  background: linear-gradient(transparent 62%, #ffe082 62% 89%, transparent 89%);
 }
-.deck-top, .deck-bottom { width: 100%; position: absolute; left: 0; z-index: -1 }
-.deck-top { top: 0; height: 36%; background: url("../assets/word-parade/upper-deck.webp") center/100% 100% }
-.deck-bottom {
-  bottom: 0;
-  height: 13%;
-  border: solid transparent;
-  border-width: 0 5cqw;
-  border-image: url("../assets/word-parade/lower-deck.webp") 0 76 fill;
-}
-.word-logo {
-  position: absolute;
-  width: 40%;
-  left: 30%;
-  top: 2%;
-  transform: rotate(-4deg);
-  filter: drop-shadow(0 6px 3px #20104548);
-}
-.fan { position: absolute; inset: 47% 0 auto; display: flex; justify-content: center }
-.playing-card {
-  width: 25%;
-  aspect-ratio: 256/331;
-  display: grid;
-  place-items: center;
-  background: var(--paper) center/contain no-repeat;
-  transition: transform .45s cubic-bezier(.22,1.8,.47,1);
-  filter: drop-shadow(0 .85cqw .38cqw #1d194f78);
-}
-.word {
-  transform: translate(16%, 3%) rotate(-17deg);
-  font: 600 5cqw var(--heading);
-  color: #733318;
-}
-.reverse { transform: translate(-16%, 3%) rotate(17deg); background-image: var(--reverse) }
-.picture { z-index: 1; background-image: url("../assets/word-parade/card.webp"); transform: translateY(-11%) }
-.picture img { width: 84% }
-.spark1 { left: 13%; top: 42%; color: #fff4ac; transform: rotate(-14deg) }
-.spark2 { right: 16%; top: 35%; color: #fff4ac; scale: .68 }
-@media (hover: hover) {
-  .board:hover .word { transform: translate(5%, 1%) rotate(-21deg) }
-  .board:hover .picture { transform: translateY(-15%) }
-  .board:hover .reverse { transform: translate(-5%, 1%) rotate(21deg) }
-}
-.story { max-width: 505px }
-.story h3 { font-size: clamp(40px, 3.9vw, 65px); margin-top: .24em }
-.story p { margin: .87em 0; text-wrap: pretty; color: #35426b }
-.stage {
-  display: flex;
-  align-items: center;
-  gap: .6em;
-  font-weight: 900;
-  font-size: 14px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.stage i {
-  width: .76em;
-  height: .76em;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 .24em #ffedb9;
-  margin-left: .25em;
-}
-.navy { margin-top: .54em }
-
-/* Studio and contact */
-.studio { background-color: #fff0bf; padding: clamp(80px, 8.5vw, 160px) 0 }
-.studio-row { grid-template-columns: 1fr 1.18fr }
 .text-link, .top-link { display: inline-flex; gap: .45em; align-items: center }
 .text-link { margin-top: .55em; font-weight: 900; box-shadow: inset 0 -.28em #ffcd35 }
 .text-link .icon { transition: transform .18s; stroke-width: 2.5 }
 .text-link:hover .icon { transform: translateX(4px) }
 .postcard {
-  width: 96%;
+  width: 92%;
   justify-self: center;
   position: relative;
-  aspect-ratio: 1.45;
+  aspect-ratio: 1.52;
   background: white;
   padding: clamp(8px, .95vw, 16px);
   border-radius: 6px;
-  transform: rotate(3deg);
+  transform: rotate(-3deg);
   box-shadow: 0 4px 0 #e7cc88, 0 12px 30px #83601733;
   transition: transform .26s ease-out;
 }
@@ -354,7 +284,7 @@ h1 span + span { color: var(--coral) }
   top: -4%;
   left: 36%;
   background: repeating-linear-gradient(45deg, #fc6255 0 9px, #ff8972 9px 18px);
-  transform: rotate(-8deg);
+  transform: rotate(8deg);
   opacity: .94;
 }
 .intro-link, .play-circle { display: inline-flex; align-items: center; border-radius: 100px }
@@ -372,7 +302,51 @@ h1 span + span { color: var(--coral) }
 }
 .play-circle { justify-content: center; background: var(--coral); color: white; width: 2em; height: 2em }
 .play-circle .icon { width: .87em; height: .87em }
-.contact { color: var(--cream); background: var(--navy); text-align: center }
+.souvenir {
+  position: absolute;
+  width: 21%;
+  bottom: -7%;
+  left: -5%;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 5px 3px #1f305b40);
+}
+.souvenir > img { transform: rotate(-12deg) translate(-15%, -6%) }
+.picture {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper) center/contain no-repeat;
+  transform: rotate(21deg) translate(29%, 1%);
+  transition: transform .24s;
+}
+.picture img { width: 77% }
+.postcard:hover .picture { transform: rotate(30deg) translate(38%, -5%) }
+
+/* Contact */
+.contact {
+  color: var(--cream);
+  background: radial-gradient(ellipse at 50% 20%, #263c8d, #101e50 90%);
+  text-align: center;
+  position: relative;
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/word-parade/star-table.webp") center/92px 138px;
+  filter: contrast(4);
+  mix-blend-mode: soft-light;
+  opacity: .31;
+  pointer-events: none;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0 auto;
+  height: 10px;
+  background: radial-gradient(circle at center, var(--cream) 5px, transparent 5.5px) center/22px 10px repeat-x;
+}
 .contact .wrap { position: relative; padding-block: clamp(80px, 7vw, 130px) }
 .contact p { margin: 1em auto 1.15em; text-wrap: balance }
 .email-row { position: relative; display: inline-flex; align-items: center; gap: .38em; color: var(--gold); font-size: clamp(22px, 2.2vw, 40px) }
@@ -438,14 +412,7 @@ dialog::backdrop { background: #070f32da; backdrop-filter: blur(7px) }
 .round .icon { stroke-width: 2.4 }
 .dismiss { position: absolute; right: 12px; top: 12px; z-index: 1; box-shadow: 0 2px 6px #101e503b }
 .dismiss:focus-visible { outline-offset: 1px }
-.slide img, video { display: block; width: 100%; height: auto; border-radius: 20px; background: #fff }
-#gallery { overflow: visible }
-#gallery .dismiss { top: 8px; right: -48px }
-.slide { touch-action: pan-y pinch-zoom }
-.slide img { user-select: none; -webkit-user-drag: none }
-.gallery-controls { display: flex; justify-content: center; gap: 16px; align-items: center; margin-top: 12px; color: white }
-.previous .icon { transform: rotate(180deg) }
-.count { font-variant-numeric: tabular-nums; min-width: 68px; text-align: center; font-weight: 800 }
+video { display: block; width: 100%; height: auto; border-radius: 20px; background: #fff }
 #privacy { width: min(92vw, 570px); background: var(--cream); border-radius: 24px }
 .policy { padding: 48px clamp(22px, 4vw, 48px) 40px; font-size: 17px }
 .policy h2 { font-size: 34px; margin-right: 22px }
@@ -475,12 +442,8 @@ dialog::backdrop { background: #070f32da; backdrop-filter: blur(7px) }
   .s2 { left: 24% }
   .c3 { right: 26%; top: 48% }
   .c4 { right: 12% }
-  .feature, .studio-row { gap: 5vw; grid-template-columns: 1fr 1fr }
+  .studio-row { gap: 5vw; grid-template-columns: 1fr 1fr }
   .story p { font-size: 17px }
-  .board { aspect-ratio: 1.16 }
-  .word-logo { width: 46%; left: 27% }
-  .fan { top: 49% }
-  .playing-card { width: 28% }
 }
 @media (max-width: 875px) {
   body { font-size: 17px }
@@ -499,14 +462,11 @@ dialog::backdrop { background: #070f32da; backdrop-filter: blur(7px) }
   .s2 { left: 18% }
   .s4 { right: 18%; top: 42% }
   .park { width: 112% }
-  .feature, .studio-row { grid-template-columns: auto; gap: 42px; max-width: 580px; margin-inline: auto }
+  .studio-row { grid-template-columns: auto; gap: 42px; max-width: 580px; margin-inline: auto }
   .story { max-width: none }
-  .board { aspect-ratio: 1.36; border-radius: 24px; margin-inline: 5px }
-  .word-logo { width: 37%; left: 31.5% }
-  .playing-card { width: 24.5% }
-  .fan { top: 46% }
-  .studio { padding: 64px 0 80px }
-  .postcard { width: 93%; margin-top: 12px }
+  .studio { padding: 40px 0 80px }
+  .postcard { width: 91%; margin-top: 12px }
+  .souvenir { left: -3%; width: 19% }
   .glow1 { left: 3% }
   .glow2 { left: 7% }
   .glow3 { right: 5% }
@@ -556,13 +516,11 @@ dialog::backdrop { background: #070f32da; backdrop-filter: blur(7px) }
   .s2 { left: 14%; top: 34% }
   .s4 { right: 7%; top: 30%; scale: 1 }
   .s5 { left: 83%; top: 14%; scale: .86 }
-  .games { padding: 36px 0 60px }
+  .studio { padding: 36px 0 60px }
   .section-title { margin-bottom: .85em }
   .story { padding: 0 6px }
-  .story h2, .story h3, .section-title { font-size: clamp(36px, 8vw, 44px) }
-  .board { border-width: 4px }
-  .stage { font-size: 12px }
-  .navy { font-size: 17px }
+  .story h3 { font-size: clamp(28px, 6vw, 36px) }
+  .section-title { font-size: clamp(36px, 8vw, 44px) }
   .contact .wrap { padding-block: 64px 72px }
   .contact p { width: 91%; max-width: 23em }
   .email-row { gap: 6px; font-size: clamp(16px, 5.3vw, 24px) }
@@ -586,27 +544,16 @@ dialog::backdrop { background: #070f32da; backdrop-filter: blur(7px) }
   .s2 { top: 29%; left: 8% }
   .s4 { top: 33%; right: 8% }
   .s5 { top: 13%; left: 86% }
-  .games { padding-top: 27px }
-  .feature { gap: 32px }
-  .studio { padding-block: 52px 62px }
+  .studio { padding-top: 27px }
+  .studio-row { gap: 44px }
+  .intro-link { font-size: clamp(14px, 3.9vw, 16px); left: 58% }
+  .souvenir { width: 18% }
 }
 @media (max-width: 380px) {
   .contact-link .icon { display: none }
-  .navigation { gap: 10px }
+  .navigation { gap: 10px; font-size: 15px }
+  .nav-intro .icon { display: none }
   .primary { font-size: 17px }
   .hero { height: calc(324px + 48vw) }
   .hero-copy p { width: 90%; max-width: 17.5em }
-}
-@media (max-aspect-ratio: 7/10) {
-  #gallery .media-view { padding-top: 60px; width: min(96vw, 56.25dvh - 60px, 550px) }
-  #gallery .dismiss { right: 8px; top: 4px }
-}
-@media (max-height: 500px) and (min-aspect-ratio: 1) {
-  #gallery .media-view { width: 49dvh; padding: 0 }
-  #gallery .dismiss { top: 0; right: -62px }
-  .gallery-controls { position: absolute; top: 45%; width: 100%; margin-top: 0; justify-content: space-between; pointer-events: none }
-  .gallery-controls button { pointer-events: auto }
-  .gallery-controls .previous { transform: translateX(-150%) }
-  .gallery-controls .next { transform: translateX(150%) }
-  .count { position: absolute; top: 120%; right: -78px }
 }
