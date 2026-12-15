@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf1">
+  <title>Tiny Tricks — Casual Mobile Games</title>
+  <meta name="description" content="Tiny Tricks makes casual mobile puzzles. Take a peek at Word Parade, a game of sorting words and pictures with a swipe.">
+  <link rel="canonical" href="https://tinytricksgames.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tiny Tricks. Big Smiles.">
+  <meta property="og:description" content="Meet the studio and take a first look at Word Parade.">
+  <meta property="og:url" content="https://tinytricksgames.com/">
+  <meta property="og:image" content="https://tinytricksgames.com/assets/brand/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="Tiny Tricks. Big Smiles. A lakeside amusement park with a castle and a Ferris wheel.">
+  <link rel="icon" href="assets/brand/symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/touch-icon.png">
+  <link rel="preload" as="image" href="assets/art/park.svg">
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="scripts/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail-icon" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3.3 6l7.2 6q1.5 1.4 3 0l7.2-6"/></symbol>
+    <symbol id="pad" viewBox="0 0 28 24"><path d="M10 5h8c4.3-1.6 6.4 2.4 7.9 9.5 1.3 6.3-2.7 7-5.3 4.2L18 16h-8l-2.6 2.7c-2.6 2.8-6.6 2.1-5.3-4.2C3.6 7.4 5.7 3.4 10 5Z"/><path d="M6.5 10.7h5M9 8.2v5M17.3 11.6h.1M20.5 9.3h.1"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="star" viewBox="0 0 40 44"><path d="M19 1Q20 -1 21 1C25 14 26 16 39 21Q41 22 39 23C26 27 25 30 21 43Q20 45 19 43C15 30 13 27 1 23Q-1 22 1 21C13 16 15 14 19 1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/><circle cx="15" cy="9" r="1"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 1.5 8.5 3L22 11Q23 12 22 13L8.5 21Q6 22.5 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Tiny Tricks home"><img src="assets/brand/tiny-tricks.svg" alt="Tiny Tricks" width="210" height="59"></a>
+      <nav class="navigation" id="navigation" aria-label="Main">
+        <a href="#top" aria-current="location">Home</a>
+        <a href="#games">Our Games</a>
+        <a href="#studio">About Us</a>
+      </nav>
+      <a class="button contact-link" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail-icon"/></svg> Get in touch</a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="headline">
+      <div class="vista" aria-hidden="true">
+        <img class="park" src="assets/art/park.svg" alt="" width="1600" height="720" fetchpriority="high">
+        <img class="flags left" src="assets/art/flags.svg" width="424" height="132" alt="">
+        <img class="flags right" src="assets/art/flags.svg" width="424" height="132" alt="">
+        <div class="airship"><img src="assets/art/balloon.svg" alt="" width="158" height="206"></div>
+        <div class="flying-cards">
+          <img class="back" src="assets/word-parade/star-back.webp" alt="" width="256" height="331">
+          <div class="ace"><img src="assets/word-parade/ice-cream.webp" alt="" width="256" height="256"></div>
+        </div>
+        <svg class="sky-star s1"><use href="#star"/></svg><svg class="sky-star s2"><use href="#star"/></svg>
+        <svg class="sky-star s3"><use href="#star"/></svg><svg class="sky-star s4"><use href="#star"/></svg>
+        <svg class="sky-star s5"><use href="#star"/></svg><svg class="sky-star s6"><use href="#star"/></svg>
+        <i class="confetti c1"></i><i class="confetti c2"></i><i class="confetti c3"></i><i class="confetti c4"></i>
+      </div>
+      <div class="hero-copy">
+        <h1 id="headline"><span>Tiny Tricks.</span> <span>Big Smiles.</span></h1>
+        <p>We make casual mobile games for curious minds everywhere.</p>
+        <a class="button primary" href="#games"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg> Explore Games</a>
+      </div>
+    </section>
+    <section class="games wrap" id="games" aria-labelledby="game-heading">
+      <h2 class="section-title" id="game-heading"><span class="rays" aria-hidden="true"></span>Our Games<span class="rays" aria-hidden="true"></span></h2>
+      <article class="feature" aria-labelledby="game-title">
+        <button type="button" class="board" data-open="gallery" aria-label="View Word Parade screenshots">
+          <span class="deck-top"></span>
+          <span class="fan">
+            <span class="playing-card word">Birds</span>
+            <span class="playing-card picture"><img src="assets/word-parade/parrot.webp" alt="" width="256" height="256"></span>
+            <span class="playing-card reverse"></span>
+          </span>
+          <svg class="sky-star spark1" aria-hidden="true"><use href="#star"/></svg><svg class="sky-star spark2" aria-hidden="true"><use href="#star"/></svg>
+          <img class="word-logo" src="assets/word-parade/title.webp" width="724" height="504" alt="">
+          <span class="deck-bottom"></span>
+        </button>
+        <div class="story">
+          <div class="stage"><i></i>In development</div>
+          <h3 id="game-title">Word Parade</h3>
+          <p>See “Birds” on the board? Swipe right for a parrot. Swipe left for a guitar. When “Instruments” shows up, you’ll want that guitar back.</p>
+          <p>Sort words and pictures through 1,000 puzzles. Each time you finish a group, a new category can take its place.</p>
+          <button type="button" class="button navy" data-open="gallery"><svg class="icon" aria-hidden="true"><use href="#photos"/></svg> View screenshots</button>
+        </div>
+      </article>
+    </section>
+    <section class="studio" id="studio" aria-labelledby="studio-heading">
+      <div class="wrap studio-row">
+        <div class="story">
+          <h2 id="studio-heading">Behind the hat</h2>
+          <p>We’re Tiny Tricks. We make free, ad-supported mobile puzzle games for players around the world.</p>
+          <p>The lakeside park on this postcard is home to Word Parade. We liked its little Ferris wheel so much we gave it a second home at the top of this page.</p>
+          <a class="text-link" href="#contact">Talk to the team <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+        </div>
+        <button class="postcard" type="button" data-open="intro" aria-label="Play Tiny Tricks studio intro, four seconds">
+          <img class="lake" src="assets/word-parade/lake.webp" alt="" width="1000" height="1903" loading="lazy">
+          <span class="tape"></span>
+          <span class="intro-link"><span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span> Play studio intro</span>
+        </button>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="contact-inner">
+          <h2 id="contact-heading">Get in touch</h2>
+          <p>Game questions, publishing, or partnerships? Drop us a line.</p>
+          <div class="email-row">
+            <a href="mailto:huayi@tinytricksgames.com" id="email">huayi@tinytricksgames.com</a>
+            <button type="button" class="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+            <span class="notice" role="status"></span>
+          </div>
+        </div>
+        <svg class="sky-star glow1" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star glow2" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star glow3" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star glow4" aria-hidden="true"><use href="#star"/></svg>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <a class="brand" href="#top" aria-label="Tiny Tricks home"><img src="assets/brand/tiny-tricks.svg" alt="Tiny Tricks" width="156" height="44"></a>
+      <span>© 2026 Tiny Tricks</span>
+      <button type="button" data-open="privacy">Website privacy</button>
+      <a href="#top" class="top-link">Back to top <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="gallery" aria-labelledby="gallery-heading">
+    <div class="media-view">
+      <h2 class="visually-hidden" id="gallery-heading">Word Parade screenshots</h2>
+      <button type="button" class="round dismiss" aria-label="Close screenshots" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="slide"><img src="assets/word-parade/swipe.webp" loading="lazy" width="800" height="1422" alt="A parrot card waiting to be swiped into the Birds category."></div>
+      <div class="gallery-controls">
+        <button type="button" class="round previous" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <span class="count" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" class="round next" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="intro" aria-label="Tiny Tricks studio intro">
+    <div class="media-view">
+      <button type="button" class="round dismiss" aria-label="Close intro" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <video preload="none" playsinline controls width="1080" height="1920" aria-label="Shapes fly out of a magician’s hat to form the Tiny Tricks logo. A short jingle plays.">
+        <source src="assets/brand/intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="policy">
+      <button type="button" class="round dismiss" aria-label="Close privacy information" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="privacy-title">Website privacy</h2>
+      <p>You can browse this site without an account. The site uses no analytics tags, advertising scripts, or tracking cookies. Its images, video, and fonts load directly from the site.</p>
+      <p>Like most websites, our hosting service may process technical information such as your IP address to deliver pages and keep the site running.</p>
+      <p>If you email us, we use your address and what you send to respond to you. This notice covers the website only.</p>
+      <a href="mailto:huayi@tinytricksgames.com">huayi@tinytricksgames.com</a>
+    </div>
+  </dialog>
+</body>
+</html>
